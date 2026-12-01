@@ -1,0 +1,10 @@
+.host {
+  position: absolute;
+  inset: 0;
+  /* No scrolling, zooming or text selection while playing */
+  touch-action: none;
+}
+
+.host canvas {
+  display: block;
+}

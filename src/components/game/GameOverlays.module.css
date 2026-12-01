@@ -1,0 +1,153 @@
+.title {
+  font-size: clamp(1.8rem, 8vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-white);
+  -webkit-text-stroke: 0.14em var(--color-purple);
+  paint-order: stroke fill;
+  text-shadow: 0 4px 0 var(--color-purple-edge);
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-2);
+}
+
+/* ---------- Game over ---------- */
+.mascots {
+  position: absolute;
+  top: -44px;
+  left: 50%;
+  display: flex;
+  align-items: flex-end;
+  transform: translateX(-50%);
+}
+
+.mascot {
+  width: 64px;
+  margin: 0 -6px;
+  filter: drop-shadow(0 6px 6px rgba(24, 64, 128, 0.25));
+  animation: cheer 1.2s ease-in-out infinite;
+}
+.mascot:nth-child(2) {
+  width: 78px;
+  animation-delay: -0.4s;
+}
+.mascot:nth-child(3) {
+  animation-delay: -0.8s;
+}
+
+.scoreBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.scoreLabel {
+  color: var(--color-ink-soft);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.95rem;
+}
+
+.finalScore {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: clamp(3rem, 15vw, 4rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-orange);
+  -webkit-text-stroke: 0.08em var(--color-white);
+  paint-order: stroke fill;
+  text-shadow: 0 4px 0 rgba(217, 106, 0, 0.35);
+  animation: scorePop 0.6s 0.2s var(--ease-bounce) both;
+}
+
+.scoreStar {
+  font-size: 0.8em;
+}
+
+.best {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 16px 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  font-size: 1.1rem;
+  color: var(--color-ink-soft);
+}
+.best strong {
+  color: var(--color-ink);
+}
+.bestTrophy {
+  font-size: 1.5rem;
+}
+.bestNew {
+  background: linear-gradient(180deg, #fff3b0, var(--color-yellow));
+  color: var(--color-ink);
+  animation: shine 1.4s ease-in-out infinite;
+}
+
+/* Confetti for a new best score */
+.confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.confettiPiece {
+  position: absolute;
+  top: -12px;
+  left: var(--x);
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--color);
+  animation: confettiFall 2.4s var(--delay) linear infinite;
+}
+
+@keyframes cheer {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(6deg);
+  }
+}
+
+@keyframes scorePop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@keyframes shine {
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes confettiFall {
+  to {
+    transform: translate(var(--drift), 520px) rotate(540deg);
+  }
+}
+
+/* Final value for screen readers while the visible number counts up */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

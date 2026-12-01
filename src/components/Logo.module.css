@@ -1,0 +1,86 @@
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: logoIn 0.7s var(--ease-bounce) both;
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.92;
+  font-weight: 700;
+  font-size: clamp(2.6rem, min(15vw, 8.5dvh), 6rem);
+  letter-spacing: 0.01em;
+}
+
+.word {
+  display: flex;
+}
+
+.letter {
+  display: inline-block;
+  color: var(--letter-color, var(--color-red));
+  -webkit-text-stroke: 0.16em var(--color-white);
+  paint-order: stroke fill;
+  text-shadow: 0 0.09em 0 rgba(59, 37, 80, 0.35);
+  animation: wobble 2.6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.09s);
+}
+
+/* Cycle the brand palette across letters */
+.letter:nth-child(5n + 1) {
+  --letter-color: var(--color-red);
+}
+.letter:nth-child(5n + 2) {
+  --letter-color: var(--color-orange);
+}
+.letter:nth-child(5n + 3) {
+  --letter-color: #f5b800;
+}
+.letter:nth-child(5n + 4) {
+  --letter-color: var(--color-green);
+}
+.letter:nth-child(5n + 5) {
+  --letter-color: var(--color-purple);
+}
+
+.ribbon {
+  margin-top: var(--space-2);
+  padding: 0.25em 1.1em;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, #a57bff, var(--color-purple));
+  box-shadow: 0 4px 0 var(--color-purple-edge), var(--shadow-soft);
+  color: var(--color-white);
+  font-weight: 600;
+  font-size: clamp(1rem, 4.4vw, 1.25rem);
+  transform: rotate(-3deg);
+}
+
+@keyframes wobble {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  20% {
+    transform: translateY(-0.08em) rotate(-4deg);
+  }
+  40% {
+    transform: translateY(0) rotate(3deg);
+  }
+  60% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes logoIn {
+  from {
+    opacity: 0;
+    transform: scale(0.6) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

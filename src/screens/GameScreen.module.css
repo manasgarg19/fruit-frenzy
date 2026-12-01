@@ -1,0 +1,27 @@
+.screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  overflow: hidden;
+  /* Keep the play area clear of notches, rounded corners and the home indicator */
+  padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+}
+
+/*
+ * Sized in JS (see GameScreen) to the game's aspect ratio. On phones it fills
+ * the screen; on wide screens it becomes a centred column.
+ */
+.playfield {
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* Wide screens: frame the column and gently dim the sky around it */
+@media (min-aspect-ratio: 5 / 8) {
+  .playfield {
+    box-shadow:
+      0 0 0 4px rgba(255, 255, 255, 0.45),
+      0 0 0 100vmax rgba(30, 50, 110, 0.22);
+  }
+}

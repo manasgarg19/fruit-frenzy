@@ -1,0 +1,61 @@
+/*
+ * Design tokens: the single source for colour, shape, depth and type.
+ * Components reference these variables instead of raw values.
+ */
+:root {
+  /* Sky */
+  --color-sky-top: #3db8f5;
+  --color-sky-bottom: #b8ecff;
+
+  /* Brand palette – each colour has a darker "edge" shade for 3D buttons */
+  --color-orange: #ff9a1f;
+  --color-orange-edge: #d96a00;
+  --color-yellow: #ffd23f;
+  --color-yellow-edge: #e09a00;
+  --color-green: #5cbf4a;
+  --color-green-edge: #3a8f2c;
+  --color-red: #ef3e4a;
+  --color-red-edge: #b01e2b;
+  --color-purple: #8e5cf7;
+  --color-purple-edge: #5f35c4;
+  --color-cream: #fff8e7;
+  --color-cream-edge: #ecd9b0;
+  --color-white: #ffffff;
+
+  /* Text */
+  --color-ink: #3b2550;
+  --color-ink-soft: #6f5a85;
+
+  /* Shape */
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  /* Depth */
+  --shadow-soft: 0 8px 20px rgba(24, 64, 128, 0.18);
+  --shadow-card: 0 12px 28px rgba(24, 64, 128, 0.22);
+  --button-depth: 6px;
+
+  /* Spacing (4px rhythm) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Type */
+  --font-display: 'Fredoka Variable', 'Fredoka', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Motion */
+  --ease-bounce: cubic-bezier(0.2, 0.9, 0.3, 1.25);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Layout */
+  --content-max-width: 460px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}

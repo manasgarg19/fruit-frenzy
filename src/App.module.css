@@ -1,0 +1,27 @@
+.app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  /* Named so the View Transitions API animates only the screen, never the sky behind it */
+  view-transition-name: screen;
+}
+
+/* Browsers without View Transitions get a simple fade-in instead */
+@supports not (view-transition-name: none) {
+  .screen {
+    animation: screenIn 0.4s var(--ease-out) both;
+  }
+}
+
+@keyframes screenIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}

@@ -1,0 +1,22 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.title {
+  font-size: clamp(1.6rem, 7vw, 2.1rem);
+  font-weight: 700;
+  color: var(--color-white);
+  -webkit-text-stroke: 0.14em var(--color-purple);
+  paint-order: stroke fill;
+  text-shadow: 0 4px 0 var(--color-purple-edge);
+  text-align: center;
+}
+
+.spacer {
+  width: 52px;
+  flex-shrink: 0;
+}

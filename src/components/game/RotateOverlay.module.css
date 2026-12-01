@@ -1,0 +1,81 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: calc(16px + var(--safe-top)) calc(16px + var(--safe-right)) calc(16px + var(--safe-bottom))
+    calc(16px + var(--safe-left));
+  background: linear-gradient(180deg, var(--color-sky-top), var(--color-sky-bottom));
+  text-align: center;
+  animation: fadeIn 0.3s ease-out both;
+}
+
+.illustration {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 120px;
+  height: 120px;
+}
+
+.phone {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 108px;
+  border: 6px solid var(--color-ink);
+  border-radius: 14px;
+  background: var(--color-cream);
+  box-shadow: var(--shadow-soft);
+  animation: turnUpright 2.4s var(--ease-bounce) infinite;
+}
+
+.phoneFruit {
+  width: 36px;
+}
+
+.arrow {
+  position: absolute;
+  top: -6px;
+  right: -14px;
+  width: 44px;
+  color: var(--color-white);
+  filter: drop-shadow(0 2px 2px rgba(59, 37, 80, 0.3));
+}
+
+.title {
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  font-weight: 700;
+  color: var(--color-white);
+  -webkit-text-stroke: 0.14em var(--color-purple);
+  paint-order: stroke fill;
+  text-shadow: 0 4px 0 var(--color-purple-edge);
+}
+
+.text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+/* Lying sideways, then standing up */
+@keyframes turnUpright {
+  0%,
+  20% {
+    transform: rotate(-90deg);
+  }
+  55%,
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}

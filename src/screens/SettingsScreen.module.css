@@ -1,0 +1,89 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  width: 100%;
+  max-width: var(--content-max-width);
+  height: 100%;
+  margin: 0 auto;
+  padding: calc(12px + var(--safe-top)) calc(16px + var(--safe-right)) calc(20px + var(--safe-bottom))
+    calc(16px + var(--safe-left));
+  overflow-y: auto;
+}
+
+.card {
+  width: 100%;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 6px 0 rgba(142, 92, 247, 0.25), var(--shadow-card);
+  animation: cardIn 0.45s var(--ease-bounce) both;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 68px;
+}
+.row + .row {
+  border-top: 2px dashed #eadff7;
+}
+
+.emoji {
+  font-size: 1.7rem;
+}
+
+.labelGroup {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.label {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.hint {
+  font-size: 0.85rem;
+  color: var(--color-ink-soft);
+}
+
+.resetCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  animation-delay: 0.08s;
+}
+.bestText {
+  font-size: 1.1rem;
+  color: var(--color-ink-soft);
+}
+.bestText strong {
+  color: var(--color-ink);
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.95);
+  }
+}
+
+/* Short landscape screens: settings and reset side by side */
+@media (orientation: landscape) and (max-height: 540px) {
+  .screen {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    max-width: 900px;
+    gap: var(--space-4);
+    padding-top: calc(8px + var(--safe-top));
+  }
+  .screen > header {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,0 +1,88 @@
+.countdown {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  /* Let drags pass through to the game so the basket can be positioned */
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.35), transparent 60%);
+}
+
+.label {
+  padding: 4px 18px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, #a57bff, var(--color-purple));
+  box-shadow: 0 4px 0 var(--color-purple-edge), var(--shadow-soft);
+  color: var(--color-white);
+  font-weight: 700;
+  font-size: clamp(1.1rem, 5vw, 1.4rem);
+  animation: labelIn 0.4s var(--ease-bounce) both;
+}
+
+.number {
+  font-size: clamp(6rem, 34vw, 10rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--count-color, var(--color-red));
+  -webkit-text-stroke: 0.09em var(--color-white);
+  paint-order: stroke fill;
+  text-shadow: 0 0.06em 0 rgba(59, 37, 80, 0.3);
+  animation: countPop 0.75s var(--ease-out) both;
+}
+
+.step0 {
+  --count-color: var(--color-red);
+}
+.step1 {
+  --count-color: var(--color-orange);
+}
+.step2 {
+  --count-color: #f5b800;
+}
+.step3 {
+  --count-color: var(--color-green);
+  font-size: clamp(5rem, 26vw, 8rem);
+  animation-duration: 0.65s;
+}
+
+@keyframes countPop {
+  0% {
+    opacity: 0;
+    transform: scale(2.2) rotate(-8deg);
+  }
+  28% {
+    opacity: 1;
+    transform: scale(0.92) rotate(2deg);
+  }
+  40% {
+    transform: scale(1.04);
+  }
+  50%,
+  80% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes labelIn {
+  from {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.8);
+  }
+}
+
+/* The keyframes end invisible, so reduced motion shows the number statically instead */
+@media (prefers-reduced-motion: reduce) {
+  .number,
+  .label {
+    animation: none;
+  }
+}

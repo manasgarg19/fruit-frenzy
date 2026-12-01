@@ -1,0 +1,125 @@
+.sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.35), transparent 60%),
+    linear-gradient(180deg, var(--color-sky-top) 0%, var(--color-sky-bottom) 100%);
+  pointer-events: none;
+}
+
+/* Sun */
+.sun {
+  position: absolute;
+  top: calc(-40px + var(--safe-top));
+  right: -40px;
+  width: 190px;
+  height: 190px;
+}
+.sunRays {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgba(255, 236, 140, 0.55) 0deg 12deg, transparent 12deg 30deg);
+  mask: radial-gradient(circle, #000 40%, transparent 70%);
+  animation: spin 40s linear infinite;
+}
+.sunCore {
+  position: absolute;
+  inset: 52px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #fff6b0, #ffd23f 60%, #ffb300);
+  box-shadow: 0 0 40px rgba(255, 210, 63, 0.7);
+}
+
+/* Clouds drift right-to-left on long, offset loops */
+.cloud {
+  position: absolute;
+  left: 0;
+  width: 150px;
+  opacity: 0.95;
+  filter: drop-shadow(0 6px 8px rgba(24, 64, 128, 0.12));
+  animation: drift linear infinite;
+  will-change: transform;
+}
+.cloudA {
+  top: 14%;
+  width: 140px;
+  animation-duration: 48s;
+  animation-delay: -12s;
+}
+.cloudB {
+  top: 40%;
+  width: 100px;
+  opacity: 0.75;
+  animation-duration: 64s;
+  animation-delay: -40s;
+}
+.cloudC {
+  top: 62%;
+  width: 170px;
+  opacity: 0.85;
+  animation-duration: 56s;
+  animation-delay: -28s;
+}
+
+/* Twinkling sparkles */
+.sparkle {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: twinkle 3s ease-in-out infinite;
+}
+.sparkleA {
+  top: 22%;
+  left: 12%;
+}
+.sparkleB {
+  top: 52%;
+  right: 10%;
+  animation-delay: -1s;
+}
+.sparkleC {
+  top: 74%;
+  left: 20%;
+  width: 10px;
+  height: 10px;
+  animation-delay: -2s;
+}
+
+.hills {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: min(18vh, 160px);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(110vw);
+  }
+  to {
+    transform: translateX(-220px);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.6) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+}
