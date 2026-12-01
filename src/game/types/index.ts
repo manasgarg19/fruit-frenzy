@@ -2,7 +2,24 @@
 
 export type FruitKind = 'apple' | 'orange' | 'banana' | 'watermelon';
 
-export type FallingItemKind = FruitKind | 'bomb';
+/** Things that cost lives when caught. */
+export type HazardKind = 'bomb' | 'spike' | 'dynamite';
+
+export type FallingItemKind = FruitKind | HazardKind;
+
+export interface HazardDefinition {
+  readonly kind: HazardKind;
+  /** Lives lost when caught. */
+  readonly lifeCost: number;
+  /** Relative weight among hazards; higher means more common. */
+  readonly spawnWeight: number;
+  /** Speed step (see DIFFICULTY.speedStepSeconds) from which this hazard can appear. */
+  readonly unlockStep: number;
+  /** Fall speed multiplier relative to fruit. */
+  readonly speedMultiplier: number;
+  /** Side-to-side sway amplitude in logical pixels per second (0 = falls straight). */
+  readonly swaySpeed: number;
+}
 
 export interface FruitDefinition {
   readonly kind: FruitKind;
@@ -29,6 +46,8 @@ export interface DifficultyLevel {
   readonly spawnIntervalMs: number;
   readonly fallSpeed: number;
   readonly bombChance: number;
+  /** 0-based speed step; increases every DIFFICULTY.speedStepSeconds. */
+  readonly step: number;
 }
 
 /** Random number source in [0, 1). Injectable so systems can be tested deterministically. */

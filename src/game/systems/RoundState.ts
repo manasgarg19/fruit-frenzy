@@ -3,7 +3,6 @@ import type { GameOverReason, RoundSnapshot } from '../types';
 interface RoundRules {
   readonly durationSeconds: number;
   readonly startingLives: number;
-  readonly bombLifeCost: number;
 }
 
 /**
@@ -59,10 +58,14 @@ export class RoundState {
     if (!this.isOver) this.scoreValue += points;
   }
 
-  /** Applies a bomb hit. Returns 'out-of-lives' if it ended the round. */
-  hitBomb(): GameOverReason | null {
+  get elapsedSeconds(): number {
+    return this.elapsedMs / 1000;
+  }
+
+  /** Applies a hazard hit costing `lifeCost` lives. Returns 'out-of-lives' if it ended the round. */
+  hitHazard(lifeCost: number): GameOverReason | null {
     if (this.isOver) return null;
-    this.livesValue = Math.max(0, this.livesValue - this.rules.bombLifeCost);
+    this.livesValue = Math.max(0, this.livesValue - lifeCost);
     if (this.livesValue === 0) {
       this.endReason = 'out-of-lives';
       return this.endReason;
