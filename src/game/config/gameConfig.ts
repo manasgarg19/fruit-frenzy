@@ -2,7 +2,7 @@
  * Central tuning values for gameplay. Every gameplay number lives here,
  * so balancing never means hunting through scenes and systems.
  */
-import type { FruitDefinition, FruitKind } from '../types';
+import type { FruitDefinition, FruitKind, HazardDefinition, HazardKind } from '../types';
 
 /**
  * The play area is always GAME_WIDTH logical pixels wide. Its height follows
@@ -43,8 +43,20 @@ export const RULES = {
   startingLives: 3,
   /** Missing a fruit has no penalty in the first version. */
   missPenaltyLives: 0,
-  bombLifeCost: 1,
 } as const;
+
+/** Everything that costs lives. Catching one is never worth it! */
+export const HAZARDS: Readonly<Record<HazardKind, HazardDefinition>> = {
+  bomb: { kind: 'bomb', lifeCost: 1, spawnWeight: 50, unlockStep: 0, speedMultiplier: 1, swaySpeed: 0 },
+  /** Spiky ball: weaves side to side, so it's harder to dodge. */
+  spike: { kind: 'spike', lifeCost: 1, spawnWeight: 30, unlockStep: 0, speedMultiplier: 0.95, swaySpeed: 170 },
+  /** Dynamite: rarer and a little faster, but costs two lives. Appears after the first speed-up. */
+  dynamite: { kind: 'dynamite', lifeCost: 2, spawnWeight: 20, unlockStep: 1, speedMultiplier: 1.15, swaySpeed: 0 },
+};
+
+export function isHazard(kind: string): kind is HazardKind {
+  return kind in HAZARDS;
+}
 
 export const FRUITS: Readonly<Record<FruitKind, FruitDefinition>> = {
   apple: { kind: 'apple', points: 10, spawnWeight: 40 },
@@ -56,8 +68,14 @@ export const FRUITS: Readonly<Record<FruitKind, FruitDefinition>> = {
 /** Difficulty ramps from `start` to `end` over the round (see systems/difficulty.ts). */
 export const DIFFICULTY = {
   spawnIntervalMs: { start: 1050, end: 480 },
-  fallSpeed: { start: 230, end: 500 }, // logical pixels per second
-  bombChance: { start: 0.1, end: 0.24 },
+  /** Hazard chance per spawn (bombs, spikes, dynamite combined). */
+  bombChance: { start: 0.12, end: 0.28 },
+  /**
+   * Fall speed jumps up in steps: every `speedStepSeconds` everything drops
+   * `stepMultiplier` times faster than before (logical pixels per second).
+   */
+  fallSpeed: { start: 230, stepMultiplier: 1.3, max: 620 },
+  speedStepSeconds: 15,
   /** >1 keeps the opening gentle and ramps harder towards the end. */
   curveExponent: 1.3,
 } as const;
@@ -148,6 +166,9 @@ export const EFFECTS = {
   popupRise: 80,
   popupMs: 800,
   bombText: 'Ouch!',
+  /** Shown when the fall speed steps up. */
+  speedUpText: 'Faster!',
+  speedUpTextColor: '#7b3fc4',
   bombTextColor: '#ef3e4a',
   /** Basket squash on catch: scale multipliers and duration. */
   basketSquash: { scaleX: 1.1, scaleY: 0.86, ms: 90 },

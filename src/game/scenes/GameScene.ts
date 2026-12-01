@@ -1,6 +1,6 @@
 import * as Phaser from 'phaser';
 import type { GameBridge } from '../GameBridge';
-import { DEPTH, FEEDBACK, FRUITS, ITEM, RULES, TIMING } from '../config/gameConfig';
+import { DEPTH, FEEDBACK, FRUITS, HAZARDS, ITEM, RULES, TIMING, isHazard } from '../config/gameConfig';
 import { prefersReducedMotion } from '../../utils/motion';
 import { Basket } from '../objects/Basket';
 import { CatchEffects } from '../objects/CatchEffects';
@@ -35,6 +35,8 @@ export class GameScene extends Phaser.Scene {
   private leftKeys: Phaser.Input.Keyboard.Key[] = [];
   private rightKeys: Phaser.Input.Keyboard.Key[] = [];
   private lastSnapshot: RoundSnapshot | null = null;
+  /** Last announced speed step, so "Faster!" shows once per step. */
+  private speedStep = 0;
   private cleanups: Array<() => void> = [];
 
   constructor(bridge: GameBridge, renderScale: number) {
@@ -66,6 +68,7 @@ export class GameScene extends Phaser.Scene {
     this.round = new RoundState(RULES);
     this.spawner = new Spawner();
     this.lastSnapshot = null;
+    this.speedStep = 0;
     this.waiting = true;
     this.reducedMotion = prefersReducedMotion();
 
@@ -96,7 +99,7 @@ export class GameScene extends Phaser.Scene {
 
     const timeUp = this.round.tick(deltaMs);
     this.spawnIfDue(deltaMs);
-    this.recycleOffscreen(items);
+    this.updateItems(items, dt);
     this.publishState();
     if (timeUp) this.endRound(timeUp);
   }
@@ -155,7 +158,11 @@ export class GameScene extends Phaser.Scene {
   }
 
   private spawnIfDue(deltaMs: number): void {
-    const difficulty = getDifficulty(this.round.progress);
+    const difficulty = getDifficulty(this.round.progress, this.round.elapsedSeconds);
+    if (difficulty.step > this.speedStep) {
+      this.speedStep = difficulty.step;
+      this.effects?.speedUp(this.worldHeight * 0.3);
+    }
     const minX = ITEM.spawnMarginX;
     const maxX = this.worldWidth - ITEM.spawnMarginX;
     const request = this.spawner.update(deltaMs, difficulty, minX, maxX);
@@ -165,16 +172,21 @@ export class GameScene extends Phaser.Scene {
     const item: unknown = this.items.get(request.x, ITEM.spawnY);
     if (!(item instanceof FallingItem)) return;
 
-    const speed = difficulty.fallSpeed * randomBetween(1 - ITEM.speedJitter, 1 + ITEM.speedJitter, Math.random);
+    const speedMultiplier = isHazard(request.kind) ? HAZARDS[request.kind].speedMultiplier : 1;
+    const speed = difficulty.fallSpeed * speedMultiplier * randomBetween(1 - ITEM.speedJitter, 1 + ITEM.speedJitter, Math.random);
     const spin = randomBetween(-ITEM.maxSpinDegPerSec, ITEM.maxSpinDegPerSec, Math.random);
     item.launch(request.kind, request.x, ITEM.spawnY, speed, spin, !this.reducedMotion);
   }
 
-  private recycleOffscreen(items: Phaser.Physics.Arcade.Group): void {
+  private updateItems(items: Phaser.Physics.Arcade.Group, dt: number): void {
     const limit = this.worldHeight + ITEM.despawnMargin;
+    const minX = ITEM.spawnMarginX;
+    const maxX = this.worldWidth - ITEM.spawnMarginX;
     for (const child of items.getChildren()) {
+      if (!(child instanceof FallingItem) || !child.active || !child.body?.enable) continue;
       // Missed fruit carries no penalty (RULES.missPenaltyLives is 0 in v1).
-      if (child instanceof FallingItem && child.active && child.y > limit) child.recycle();
+      if (child.y > limit) child.recycle();
+      else child.sway(dt, minX, maxX);
     }
   }
 
@@ -194,8 +206,8 @@ export class GameScene extends Phaser.Scene {
     if (this.round.isOver || !this.basket) return;
     item.freeze();
 
-    if (item.kind === 'bomb') {
-      this.handleBomb(item);
+    if (isHazard(item.kind)) {
+      this.handleHazard(item, HAZARDS[item.kind].lifeCost);
       return;
     }
 
@@ -221,8 +233,8 @@ export class GameScene extends Phaser.Scene {
     });
   }
 
-  private handleBomb(item: FallingItem): void {
-    const ended = this.round.hitBomb();
+  private handleHazard(item: FallingItem, lifeCost: number): void {
+    const ended = this.round.hitHazard(lifeCost);
     this.bridge.events.emit('bomb-hit', { livesLeft: this.round.snapshot().lives });
     this.basket?.flashHit();
     this.basket?.wobble();

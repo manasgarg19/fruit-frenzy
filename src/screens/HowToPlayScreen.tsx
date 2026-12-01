@@ -3,7 +3,7 @@ import { FruitSprite } from '../components/FruitSprite';
 import { GameButton } from '../components/GameButton';
 import { ClockIcon, HandIcon, HeartIcon, PlayIcon } from '../components/icons';
 import { ScreenHeader } from '../components/ScreenHeader';
-import { FRUITS, RULES } from '../game/config/gameConfig';
+import { DIFFICULTY, FRUITS, HAZARDS, RULES } from '../game/config/gameConfig';
 import { useBackNavigation } from '../hooks/useBackNavigation';
 import { prefersTouchInput } from '../utils/device';
 import { cssVars } from '../utils/cssVars';
@@ -80,22 +80,26 @@ export function HowToPlayScreen({ onBack, onPlay }: HowToPlayScreenProps) {
           </ul>
         </Step>
 
-        <Step index={2} title="Don't catch bombs!">
-          <div className={styles.bombRow}>
-            <FruitSprite kind="bomb" className={styles.bombImage} />
-            <span className={styles.loseLife}>
-              {RULES.startingLives > 1 ? (
-                <>
-                  −1 <HeartIcon />
-                </>
-              ) : (
-                'Game over!'
-              )}
-            </span>
-          </div>
+        <Step index={2} title="Dodge the dangers!">
+          <ul className={styles.fruitList}>
+            {Object.values(HAZARDS).map((hazard) => (
+              <li key={hazard.kind} className={`${styles.fruitItem} ${styles.bombRow}`}>
+                <FruitSprite kind={hazard.kind} className={styles.bombImage} />
+                <span className={styles.loseLife}>
+                  {RULES.startingLives > hazard.lifeCost ? (
+                    <>
+                      −{hazard.lifeCost} <HeartIcon />
+                    </>
+                  ) : (
+                    'Game over!'
+                  )}
+                </span>
+              </li>
+            ))}
+          </ul>
         </Step>
 
-        <Step index={3} title="Beat the clock">
+        <Step index={3} title={`Beat the clock — it speeds up every ${DIFFICULTY.speedStepSeconds}s!`}>
           <div className={styles.clockRow}>
             <span className={styles.clockBadge}>
               <ClockIcon /> {RULES.durationSeconds}s

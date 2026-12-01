@@ -97,6 +97,11 @@ export class CatchEffects {
     this.popup(EFFECTS.bombText, EFFECTS.bombTextColor, x, y - 40);
   }
 
+  /** Big centred banner when the fall speed steps up. */
+  speedUp(y: number): void {
+    this.popup(EFFECTS.speedUpText, EFFECTS.speedUpTextColor, this.getWorldWidth() / 2, y);
+  }
+
   private emitter(texture: string, config: EmitterConfig): Emitter {
     return this.scene.add.particles(0, 0, texture, config).setDepth(DEPTH.particles);
   }
