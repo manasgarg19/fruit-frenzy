@@ -21,7 +21,12 @@ function canAnimateScreenChange(): boolean {
   return 'startViewTransition' in document && !prefersReducedMotion();
 }
 
-export default function App() {
+interface AppProps {
+  /** Leave Fruit Catcher for the platform's game list. */
+  readonly onBackToGames: () => void;
+}
+
+export default function App({ onBackToGames }: AppProps) {
   const [screen, setScreen] = useState<Screen>('home');
   const [bestScore, setBestScore] = useState(loadBestScore);
   const { settings, updateSettings } = useSettings();
@@ -62,6 +67,7 @@ export default function App() {
             onPlay={startGame}
             onHowToPlay={() => navigate('howToPlay')}
             onSettings={() => navigate('settings')}
+            onBackToGames={onBackToGames}
           />
         );
       case 'howToPlay':

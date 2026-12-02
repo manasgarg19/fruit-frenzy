@@ -1,7 +1,9 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import App from './App.tsx';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 import { audio } from './audio/AudioEngine';
+import { GamePage } from './platform/GamePage';
+import { HomePage } from './platform/HomePage';
 import './styles/global.css';
 
 const rootElement = document.getElementById('root');
@@ -14,6 +16,12 @@ audio.install();
 
 createRoot(rootElement).render(
   <StrictMode>
-    <App />
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/games/:slug" element={<GamePage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
   </StrictMode>,
 );
