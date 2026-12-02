@@ -49,13 +49,47 @@ function removeRaw(key: string): void {
   }
 }
 
-export function loadBestScore(): number {
-  const parsed = Number(readRaw(KEYS.bestScore));
+/** A stored score, or 0 if missing or invalid. */
+function readScore(key: string): number {
+  const parsed = Number(readRaw(key));
   return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : 0;
 }
 
+function writeScore(key: string, score: number): void {
+  writeRaw(key, String(Math.max(0, Math.floor(score))));
+}
+
+/** Fruit Catcher's best score (kept on its original key so existing records survive). */
+export function loadBestScore(): number {
+  return readScore(KEYS.bestScore);
+}
+
 export function saveBestScore(score: number): void {
-  writeRaw(KEYS.bestScore, String(Math.max(0, Math.floor(score))));
+  writeScore(KEYS.bestScore, score);
+}
+
+// ---------------------------------------------------------------- per-game values
+
+/** Other games keep their values apart: `fruit-frenzy:<game slug>:<name>`. */
+function gameKey(game: string, name: string): string {
+  return `${STORAGE_PREFIX}${game}:${name}`;
+}
+
+export function loadGameBestScore(game: string): number {
+  return readScore(gameKey(game, 'best-score'));
+}
+
+export function saveGameBestScore(game: string, score: number): void {
+  writeScore(gameKey(game, 'best-score'), score);
+}
+
+/** A per-game yes/no preference, e.g. whether the instructions have been seen. */
+export function loadGameFlag(game: string, name: string): boolean {
+  return readRaw(gameKey(game, name)) === 'true';
+}
+
+export function saveGameFlag(game: string, name: string, value: boolean): void {
+  writeRaw(gameKey(game, name), String(value));
 }
 
 export function resetBestScore(): void {

@@ -1,0 +1,68 @@
+/*
+ * The board is a square that fits the area its parent provides (the nearest
+ * size container, see NumberMergeScreen), so no JavaScript measuring is needed.
+ * The parent may set --board-reserve: vertical space to leave for content below.
+ * All sizes inside are in `cqi`: a share of the board's own width, so tiles,
+ * gaps and text scale together.
+ */
+.board {
+  position: relative;
+  width: min(100cqw, 100cqh - var(--board-reserve, 0px), 520px);
+  flex-shrink: 0;
+  aspect-ratio: 1;
+  container-type: inline-size;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 18px 40px rgba(0, 0, 0, 0.35);
+  /* No scrolling or zooming gestures on the board (swipe controls arrive with input handling). */
+  touch-action: none;
+  --gap: 2.8cqi;
+}
+
+.cells {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: repeat(var(--size), 1fr) / repeat(var(--size), 1fr);
+  gap: var(--gap);
+  padding: var(--gap);
+}
+
+.cell {
+  border-radius: 2.4cqi;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+/* Each tile sits in the top-left cell, then moves to its own cell with a transform. */
+.tile {
+  position: absolute;
+  top: var(--gap);
+  left: var(--gap);
+  display: grid;
+  place-items: center;
+  width: calc((100% - (var(--size) + 1) * var(--gap)) / var(--size));
+  height: calc((100% - (var(--size) + 1) * var(--gap)) / var(--size));
+  border-radius: 2.4cqi;
+  background: var(--tile-bg);
+  color: var(--tile-fg);
+  box-shadow: 0 0.8cqi 0 rgba(0, 0, 0, 0.18);
+  font-size: 11cqi;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  transform: translate(calc(var(--col) * (100% + var(--gap))), calc(var(--row) * (100% + var(--gap))));
+}
+
+.digits3 {
+  font-size: 9cqi;
+}
+
+.digits4 {
+  font-size: 7.2cqi;
+}
+
+.digits5 {
+  font-size: 5.8cqi;
+}

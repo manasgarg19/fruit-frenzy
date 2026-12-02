@@ -8,6 +8,7 @@
 import { lazy, type ComponentType, type LazyExoticComponent } from 'react';
 import { BubbleShooterThumbnail } from '../games/bubble-shooter/BubbleShooterThumbnail';
 import { FruitCatcherThumbnail } from '../games/fruit-catcher/FruitCatcherThumbnail';
+import { NumberMergeThumbnail } from '../games/number-merge/NumberMergeThumbnail';
 
 /** Every game screen receives this from the platform. */
 export interface GameScreenProps {
@@ -47,6 +48,20 @@ export const GAMES: readonly GameEntry[] = [
     Thumbnail: BubbleShooterThumbnail,
     Screen: lazy(() => import('../games/bubble-shooter/BubbleShooterScreen')),
   },
+  // In development only until it is finished: production builds leave this entry (and its code) out.
+  ...(import.meta.env.DEV
+    ? [
+        {
+          slug: 'number-merge',
+          title: 'Number Merge',
+          tagline: 'Slide, merge, reach 2048',
+          description: 'Slide the tiles and merge equal numbers into bigger ones. Plan ahead to reach 2048, then keep going for a high score.',
+          category: 'Puzzle',
+          Thumbnail: NumberMergeThumbnail,
+          Screen: lazy(() => import('../games/number-merge/NumberMergeScreen')),
+        } satisfies GameEntry,
+      ]
+    : []),
 ];
 
 export function findGame(slug: string | undefined): GameEntry | undefined {

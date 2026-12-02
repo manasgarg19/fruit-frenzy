@@ -1,0 +1,211 @@
+/* A single column that always fits the screen: header, then the board takes the rest. */
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 2.2dvh, 20px);
+  height: 100%;
+  padding: calc(12px + var(--safe-top)) calc(16px + var(--safe-right)) calc(14px + var(--safe-bottom))
+    calc(16px + var(--safe-left));
+  background:
+    radial-gradient(60% 40% at 0% 0%, rgba(61, 184, 245, 0.22), transparent 70%),
+    radial-gradient(50% 40% at 100% 100%, rgba(255, 200, 61, 0.14), transparent 70%),
+    linear-gradient(180deg, #2a2466 0%, #1b1a4a 60%, #141338 100%);
+  color: var(--color-white);
+}
+
+.header,
+.hint {
+  width: 100%;
+  max-width: 520px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.6dvh, 14px);
+  flex-shrink: 0;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.iconButton {
+  width: 44px;
+  height: 44px;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.titleBlock {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.tagline {
+  margin-top: 2px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: clamp(0.85rem, 3.4vw, 1rem);
+}
+
+.statsRow {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-2);
+}
+
+.stat {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.statLabel {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.statValue {
+  font-size: clamp(1.15rem, 5vw, 1.5rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.newGame {
+  flex-shrink: 0;
+  align-self: center;
+}
+
+/* The board sits right under the header; the hint follows it. */
+.playArea {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 0;
+  container-type: size;
+  /* Room below the board for the hint line and the gap. */
+  --board-reserve: 2.4rem;
+}
+
+.hint {
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* Very short screens (landscape phones): the board needs every pixel. */
+@media (max-height: 520px) {
+  .tagline,
+  .hint {
+    display: none;
+  }
+
+  .playArea {
+    --board-reserve: 0px;
+  }
+}
+
+/* ---------- Overlays ---------- */
+
+.overlayTitle {
+  font-size: clamp(1.6rem, 7vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-ink);
+}
+
+.overlayScore {
+  color: var(--color-ink-soft);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.overlayScore strong {
+  color: var(--color-ink);
+  font-size: 1.6rem;
+}
+
+.newBest {
+  padding: 4px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--color-yellow);
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-2);
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  list-style: none;
+  color: var(--color-ink);
+  text-align: left;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  align-items: center;
+  gap: var(--space-3);
+  line-height: 1.35;
+}
+
+.stepArt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--color-ink-soft);
+  font-weight: 700;
+}
+
+.keys {
+  font-size: 1.3rem;
+  letter-spacing: 0.1em;
+}
+
+.miniTile {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: var(--tile-bg);
+  color: var(--tile-fg);
+  font-weight: 700;
+  font-size: 0.95rem;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.15);
+}
