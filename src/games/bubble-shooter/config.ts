@@ -39,6 +39,11 @@ export const LAUNCHER = {
   barrelLength: 64,
   /** Releasing a touch below this line cancels the shot instead of firing. */
   cancelBelowY: GAME_HEIGHT - 120 + 16,
+  /**
+   * Tapping within this distance of the launcher or the next bubble swaps them
+   * instead of shooting. Generous, so it is an easy target for fingers.
+   */
+  swapRadius: 46,
 } as const;
 
 const DEG = Math.PI / 180;

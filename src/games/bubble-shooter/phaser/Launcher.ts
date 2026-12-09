@@ -17,6 +17,19 @@ export class Launcher {
     base.lineStyle(4, 0xffffff, 0.25);
     base.strokeCircle(x, y, radius + 14);
 
+    // Curved arrow from the next bubble to the launcher: hints that tapping swaps them.
+    const next = { x: x + LAUNCHER.nextOffset.x, y: y + LAUNCHER.nextOffset.y };
+    const end = { x: x - radius - 18, y: y + 6 };
+    const curve = new Phaser.Curves.QuadraticBezier(
+      new Phaser.Math.Vector2(next.x + 10, next.y - radius * 0.7 - 4),
+      new Phaser.Math.Vector2(next.x + 14, end.y - 4),
+      new Phaser.Math.Vector2(end.x, end.y),
+    );
+    base.lineStyle(3, 0xffffff, 0.45);
+    base.strokePoints(curve.getPoints(16));
+    base.lineBetween(end.x, end.y, end.x - 8, end.y - 6);
+    base.lineBetween(end.x, end.y, end.x - 8, end.y + 6);
+
     // Drawn pointing straight up; rotation turns it to the aim.
     const tube = scene.add.graphics();
     tube.fillStyle(0x4a52b8, 1);

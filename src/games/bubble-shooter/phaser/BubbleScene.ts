@@ -135,26 +135,59 @@ export class BubbleScene extends Phaser.Scene {
 
   private setUpInput(): void {
     const toWorld = (pointer: Phaser.Input.Pointer) => this.cameras.main.getWorldPoint(pointer.x, pointer.y);
+    /** True while the current press started on the launcher or next bubble (a swap, not an aim). */
+    let pressOnSwapZone = false;
+
     // Mouse: aim follows the cursor. Touch: aim follows the finger while it is down.
+    // Pointing at the launcher itself gives no direction, so it never moves the aim.
     const aimAt = (pointer: Phaser.Input.Pointer) => {
-      if (this.phase === 'aiming') this.setAngle(aimAngle(LAUNCHER, toWorld(pointer), AIM));
+      const point = toWorld(pointer);
+      if (this.phase === 'aiming' && !pressOnSwapZone && !this.isOnSwapZone(point)) {
+        this.setAngle(aimAngle(LAUNCHER, point, AIM));
+      }
     };
     this.input.on(Phaser.Input.Events.POINTER_MOVE, aimAt);
-    this.input.on(Phaser.Input.Events.POINTER_DOWN, aimAt);
-    // Fire on release; letting go below the launcher cancels (handy on touch screens).
+    this.input.on(Phaser.Input.Events.POINTER_DOWN, (pointer: Phaser.Input.Pointer) => {
+      pressOnSwapZone = this.isOnSwapZone(toWorld(pointer));
+      aimAt(pointer);
+    });
+    // Release on the launcher swaps; elsewhere it fires, except below the launcher (cancel, handy on touch).
     this.input.on(Phaser.Input.Events.POINTER_UP, (pointer: Phaser.Input.Pointer) => {
-      if (toWorld(pointer).y < LAUNCHER.cancelBelowY) this.shoot();
+      const point = toWorld(pointer);
+      if (pressOnSwapZone) {
+        if (this.isOnSwapZone(point)) this.swap();
+      } else if (point.y < LAUNCHER.cancelBelowY) {
+        this.shoot();
+      }
+      pressOnSwapZone = false;
     });
 
     const keyboard = this.input.keyboard;
     if (!keyboard) return;
-    const { LEFT, RIGHT, A, D, SPACE, UP, W, ENTER } = Phaser.Input.Keyboard.KeyCodes;
+    const { LEFT, RIGHT, A, D, SPACE, UP, W, ENTER, S, DOWN } = Phaser.Input.Keyboard.KeyCodes;
     const keys = (codes: number[]) => codes.map((code) => keyboard.addKey(code));
     this.turnLeftKeys = keys([LEFT, A]);
     this.turnRightKeys = keys([RIGHT, D]);
-    // Fire on the key event itself: a quick tap whose down and up land in one frame
+    // Act on the key event itself: a quick tap whose down and up land in one frame
     // would be missed by polling. Phaser removes keys and their listeners on shutdown.
     for (const key of keys([SPACE, UP, W, ENTER])) key.on(Phaser.Input.Keyboard.Events.DOWN, () => this.shoot());
+    for (const key of keys([S, DOWN])) key.on(Phaser.Input.Keyboard.Events.DOWN, () => this.swap());
+  }
+
+  /** On (or right around) the loaded bubble or the next bubble. */
+  private isOnSwapZone(point: Phaser.Math.Vector2): boolean {
+    const next = { x: LAUNCHER.x + LAUNCHER.nextOffset.x, y: LAUNCHER.y + LAUNCHER.nextOffset.y };
+    const near = (x: number, y: number, radius: number) => Phaser.Math.Distance.Between(point.x, point.y, x, y) <= radius;
+    return near(LAUNCHER.x, LAUNCHER.y, LAUNCHER.swapRadius) || near(next.x, next.y, LAUNCHER.swapRadius * 0.8);
+  }
+
+  /** Exchanges the loaded and next bubbles (only while aiming, and only if there is a next one). */
+  private swap(): void {
+    const { loaded, queued } = this;
+    if (this.phase !== 'aiming' || !loaded || !queued) return;
+    this.loaded = queued;
+    this.queued = loaded;
+    this.layoutQueue();
   }
 
   private setUpBridge(): void {
