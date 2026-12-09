@@ -65,6 +65,7 @@
 }
 
 .stat {
+  position: relative;
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -74,6 +75,29 @@
   padding: 6px 8px;
   border-radius: var(--radius-sm);
   background: rgba(255, 255, 255, 0.1);
+}
+
+/* "+8" floats up out of the score box after a merge. */
+.scoreGain {
+  position: absolute;
+  top: 0;
+  right: 10px;
+  color: var(--color-yellow);
+  font-weight: 700;
+  font-size: 1rem;
+  pointer-events: none;
+  animation: gainRise 0.7s ease-out both;
+}
+
+@keyframes gainRise {
+  from {
+    opacity: 1;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
 }
 
 .statLabel {

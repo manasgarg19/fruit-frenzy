@@ -9,6 +9,7 @@ import { GAME_ID, RULES, START_TILES } from './config';
 import { newGame, reduceGame, type GameAction, type GameState } from './logic/game';
 import { rollSpawn } from './logic/spawn';
 import { GameOverOverlay, WelcomeOverlay, WinOverlay } from './NumberMergeOverlays';
+import { useMoveInput } from './useMoveInput';
 import styles from './NumberMergeScreen.module.css';
 
 const INTRO_FLAG = 'seen-intro';
@@ -18,6 +19,8 @@ interface ScreenState {
   readonly best: number;
   /** Best score when this game began, to tell a new record apart from an old one. */
   readonly bestAtStart: number;
+  /** Points from the last move, shown floating up from the score. */
+  readonly lastGain: number;
 }
 
 /** The game rules plus best-score tracking, as one pure reducer. */
@@ -25,7 +28,8 @@ function screenReducer(state: ScreenState, action: GameAction): ScreenState {
   const game = reduceGame(state.game, action, RULES);
   if (game === state.game) return state;
   const bestAtStart = action.type === 'new-game' ? state.best : state.bestAtStart;
-  return { game, best: Math.max(state.best, game.score), bestAtStart };
+  const lastGain = action.type === 'move' ? game.score - state.game.score : 0;
+  return { game, best: Math.max(state.best, game.score), bestAtStart, lastGain };
 }
 
 /** Rolls the dice for a new game's starting tiles (done here, outside the pure reducer). */
@@ -35,14 +39,18 @@ function rollStartTiles() {
 
 function initialState(): ScreenState {
   const best = loadGameBestScore(GAME_ID);
-  return { game: newGame(rollStartTiles(), RULES), best, bestAtStart: best };
+  return { game: newGame(rollStartTiles(), RULES), best, bestAtStart: best, lastGain: 0 };
 }
 
 /** Number Merge: header with scores and controls, the board, and the game's overlays. */
 export default function NumberMergeScreen({ onExit }: GameScreenProps) {
-  const [{ game, best, bestAtStart }, dispatch] = useReducer(screenReducer, undefined, initialState);
+  const [{ game, best, bestAtStart, lastGain }, dispatch] = useReducer(screenReducer, undefined, initialState);
   const [showHelp, setShowHelp] = useState(() => !loadGameFlag(GAME_ID, INTRO_FLAG));
   const [confirmingNewGame, setConfirmingNewGame] = useState(false);
+
+  // Moves are accepted only while nothing is covering the board.
+  const acceptingMoves = game.status === 'playing' && !showHelp && !confirmingNewGame;
+  const swipeHandlers = useMoveInput((direction) => dispatch({ type: 'move', direction, roll: rollSpawn() }), acceptingMoves);
 
   // Keep the saved best score in step (localStorage is outside React).
   useEffect(() => {
@@ -85,6 +93,12 @@ export default function NumberMergeScreen({ onExit }: GameScreenProps) {
             <span className={styles.statValue} aria-live="polite">
               {game.score.toLocaleString()}
             </span>
+            {/* Keyed by move so each gain animates afresh. */}
+            {lastGain > 0 && (
+              <span key={game.moves} className={styles.scoreGain} aria-hidden="true">
+                +{lastGain}
+              </span>
+            )}
           </div>
           <div className={styles.stat}>
             <span className={styles.statLabel}>Best</span>
@@ -97,7 +111,7 @@ export default function NumberMergeScreen({ onExit }: GameScreenProps) {
       </header>
 
       <main className={styles.playArea}>
-        <Board tiles={game.tiles} size={RULES.size} />
+        <Board tiles={game.tiles} consumed={game.consumed} size={RULES.size} swipeHandlers={swipeHandlers} />
         <p className={styles.hint}>Swipe or use the arrow keys to move the tiles.</p>
       </main>
 
