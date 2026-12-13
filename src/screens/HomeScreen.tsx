@@ -1,6 +1,6 @@
 import { FruitSprite } from '../components/FruitSprite';
 import { GameButton, IconButton } from '../components/GameButton';
-import { GearIcon, PlayIcon, QuestionIcon, SoundOffIcon, SoundOnIcon, TrophyIcon } from '../components/icons';
+import { BackIcon, GearIcon, PlayIcon, QuestionIcon, SoundOffIcon, SoundOnIcon, TrophyIcon } from '../components/icons';
 import { Logo } from '../components/Logo';
 import { BASKET_IMAGES } from '../game/config/assets';
 import styles from './HomeScreen.module.css';
@@ -12,18 +12,24 @@ interface HomeScreenProps {
   readonly onPlay: () => void;
   readonly onHowToPlay: () => void;
   readonly onSettings: () => void;
+  readonly onBackToGames: () => void;
 }
 
-export function HomeScreen({ bestScore, soundOn, onToggleSound, onPlay, onHowToPlay, onSettings }: HomeScreenProps) {
+export function HomeScreen({ bestScore, soundOn, onToggleSound, onPlay, onHowToPlay, onSettings, onBackToGames }: HomeScreenProps) {
   return (
     <div className={styles.home}>
       <header className={styles.topBar}>
-        <IconButton aria-label="Settings" onClick={onSettings}>
-          <GearIcon />
+        <IconButton aria-label="Back to games" onClick={onBackToGames}>
+          <BackIcon />
         </IconButton>
-        <IconButton aria-label={soundOn ? 'Turn sound off' : 'Turn sound on'} aria-pressed={soundOn} onClick={onToggleSound}>
-          {soundOn ? <SoundOnIcon /> : <SoundOffIcon />}
-        </IconButton>
+        <div className={styles.topActions}>
+          <IconButton aria-label="Settings" onClick={onSettings}>
+            <GearIcon />
+          </IconButton>
+          <IconButton aria-label={soundOn ? 'Turn sound off' : 'Turn sound on'} aria-pressed={soundOn} onClick={onToggleSound}>
+            {soundOn ? <SoundOnIcon /> : <SoundOffIcon />}
+          </IconButton>
+        </div>
       </header>
 
       <div className={styles.brand}>

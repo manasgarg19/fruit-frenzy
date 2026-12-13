@@ -3,8 +3,9 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
-  // Relative base so the build works from file:// (Capacitor) and any sub-path.
-  base: './',
+  // Absolute base: every game has its own URL (/games/<slug>), so assets must load from the
+  // site root however deep the page is. A future Capacitor build can override this per build.
+  base: '/',
   server: { host: true },
   build: {
     target: 'es2020',

@@ -1,0 +1,3 @@
+# Single-page app: every route (e.g. /games/bubble-shooter) is served by index.html.
+# Real files (assets, ads.txt, favicon) are still served directly.
+/*    /index.html    200

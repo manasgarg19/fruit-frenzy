@@ -32,7 +32,8 @@ class AudioEngine {
   private musicBus: GainNode | null = null;
   private musicHandle: MusicHandle | null = null;
   private sfxEnabled = true;
-  private musicEnabled = true;
+  /** Off until a game turns it on: the game list and games without music stay quiet. */
+  private musicEnabled = false;
   private readonly duckReasons = new Set<DuckReason>();
   private jingleTimer: number | undefined;
   private installed = false;
