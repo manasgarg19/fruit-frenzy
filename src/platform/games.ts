@@ -48,20 +48,15 @@ export const GAMES: readonly GameEntry[] = [
     Thumbnail: BubbleShooterThumbnail,
     Screen: lazy(() => import('../games/bubble-shooter/BubbleShooterScreen')),
   },
-  // In development only until it is finished: production builds leave this entry (and its code) out.
-  ...(import.meta.env.DEV
-    ? [
-        {
-          slug: 'number-merge',
-          title: 'Number Merge',
-          tagline: 'Slide, merge, reach 2048',
-          description: 'Slide the tiles and merge equal numbers into bigger ones. Plan ahead to reach 2048, then keep going for a high score.',
-          category: 'Puzzle',
-          Thumbnail: NumberMergeThumbnail,
-          Screen: lazy(() => import('../games/number-merge/NumberMergeScreen')),
-        } satisfies GameEntry,
-      ]
-    : []),
+  {
+    slug: 'number-merge',
+    title: 'Number Merge',
+    tagline: 'Slide, merge, reach 2048',
+    description: 'Slide the tiles and merge equal numbers into bigger ones. Plan ahead to reach 2048, then keep going for a high score.',
+    category: 'Puzzle',
+    Thumbnail: NumberMergeThumbnail,
+    Screen: lazy(() => import('../games/number-merge/NumberMergeScreen')),
+  },
 ];
 
 export function findGame(slug: string | undefined): GameEntry | undefined {
